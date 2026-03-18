@@ -1,0 +1,638 @@
+/* SAP-like Corporate Theme */
+:root {
+    --sap-blue: #0a6ed1;
+    --sap-dark-blue: #074a8a;
+    --sap-light-blue: #e8f4fd;
+    --sap-header: #354a5f;
+    --sap-shell: #2c3e50;
+    --sap-bg: #f5f6f7;
+    --sap-white: #ffffff;
+    --sap-border: #d9d9d9;
+    --sap-text: #32363a;
+    --sap-text-light: #6a6d70;
+    --sap-success: #2b7c2b;
+    --sap-warning: #e78c07;
+    --sap-error: #bb0000;
+    --sap-info: #0a6ed1;
+    --sap-tile-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: '72', 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: var(--sap-bg);
+    color: var(--sap-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Shell Header */
+.shell-header {
+    background: var(--sap-shell);
+    color: white;
+    padding: 0 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.shell-header .logo {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.shell-header .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.shell-header .user-info a {
+    color: #bcc3c9;
+    text-decoration: none;
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+.shell-header .user-info a:hover {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 48px);
+    padding: 24px;
+}
+
+.login-card {
+    background: var(--sap-white);
+    border-radius: 8px;
+    box-shadow: var(--sap-tile-shadow);
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sap-header);
+    margin-bottom: 8px;
+}
+
+.login-card .subtitle {
+    color: var(--sap-text-light);
+    margin-bottom: 32px;
+    font-size: 13px;
+}
+
+/* Form Elements */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sap-text);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--sap-border);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--sap-text);
+    background: var(--sap-white);
+    transition: border-color 0.15s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--sap-blue);
+    box-shadow: 0 0 0 2px rgba(10,110,209,.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--sap-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--sap-dark-blue);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--sap-blue);
+    border: 1px solid var(--sap-blue);
+}
+
+.btn-secondary:hover {
+    background: var(--sap-light-blue);
+}
+
+.btn-success {
+    background: var(--sap-success);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #1e5e1e;
+}
+
+.btn-danger {
+    background: var(--sap-error);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #990000;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* Page Layout */
+.page-header {
+    background: var(--sap-white);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--sap-border);
+}
+
+.page-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sap-header);
+}
+
+.page-header .breadcrumb {
+    font-size: 12px;
+    color: var(--sap-text-light);
+    margin-top: 4px;
+}
+
+.page-content {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--sap-white);
+    border-bottom: 2px solid var(--sap-border);
+    padding: 0 24px;
+}
+
+.nav-tab {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--sap-text-light);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+}
+
+.nav-tab:hover {
+    color: var(--sap-blue);
+}
+
+.nav-tab.active {
+    color: var(--sap-blue);
+    border-bottom-color: var(--sap-blue);
+}
+
+/* Cards / Tiles */
+.tile {
+    background: var(--sap-white);
+    border-radius: 8px;
+    box-shadow: var(--sap-tile-shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.tile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sap-border);
+}
+
+.tile-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sap-header);
+}
+
+/* Summary Tiles Row */
+.tile-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.summary-tile {
+    background: var(--sap-white);
+    border-radius: 8px;
+    box-shadow: var(--sap-tile-shadow);
+    padding: 20px;
+    text-align: center;
+    border-top: 3px solid var(--sap-blue);
+}
+
+.summary-tile .value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--sap-header);
+    margin-bottom: 4px;
+}
+
+.summary-tile .label {
+    font-size: 12px;
+    color: var(--sap-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background: var(--sap-bg);
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sap-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--sap-border);
+}
+
+.data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.data-table tr:hover {
+    background: var(--sap-light-blue);
+}
+
+.data-table tr.clickable {
+    cursor: pointer;
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-unread {
+    background: var(--sap-blue);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+/* Message List */
+.message-list {
+    list-style: none;
+}
+
+.message-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    gap: 16px;
+}
+
+.message-item:hover {
+    background: var(--sap-light-blue);
+}
+
+.message-item.unread {
+    background: #f0f7ff;
+    font-weight: 600;
+}
+
+.message-item .msg-sender {
+    font-weight: 600;
+    color: var(--sap-header);
+    min-width: 140px;
+}
+
+.message-item .msg-subject {
+    flex: 1;
+    color: var(--sap-text);
+}
+
+.message-item .msg-preview {
+    color: var(--sap-text-light);
+    margin-left: 8px;
+    font-weight: 400;
+}
+
+.message-item .msg-date {
+    color: var(--sap-text-light);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Message Detail */
+.message-detail {
+    padding: 24px;
+}
+
+.message-detail .msg-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--sap-border);
+}
+
+.message-detail .msg-header h3 {
+    font-size: 18px;
+    color: var(--sap-header);
+    margin-bottom: 8px;
+}
+
+.message-detail .msg-meta {
+    font-size: 13px;
+    color: var(--sap-text-light);
+}
+
+.message-detail .msg-body {
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+/* Compose Message */
+.compose-form {
+    padding: 20px;
+}
+
+/* Alert Messages */
+.alert {
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-info {
+    background: var(--sap-light-blue);
+    color: var(--sap-dark-blue);
+    border: 1px solid #bee5eb;
+}
+
+/* Mentee Detail Expand */
+.mentee-expand {
+    display: none;
+    padding: 20px;
+    background: var(--sap-bg);
+    border: 1px solid var(--sap-border);
+    border-radius: 0 0 8px 8px;
+}
+
+.mentee-expand.show {
+    display: block;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sap-header);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Grid for detail items */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.detail-item {
+    padding: 12px;
+    background: var(--sap-white);
+    border-radius: 4px;
+    border: 1px solid var(--sap-border);
+}
+
+.detail-item .di-label {
+    font-size: 11px;
+    color: var(--sap-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-item .di-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sap-header);
+    margin-top: 2px;
+}
+
+/* Actions bar */
+.actions-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: var(--sap-white);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.3);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sap-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--sap-text-light);
+    padding: 4px 8px;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--sap-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--sap-text-light);
+}
+
+.empty-state .icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-content {
+        padding: 16px;
+    }
+    .tile-row {
+        grid-template-columns: 1fr;
+    }
+    .nav-tabs {
+        overflow-x: auto;
+        padding: 0 16px;
+    }
+    .message-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

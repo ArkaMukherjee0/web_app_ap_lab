@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Requests - MentorConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="shell-header">
+        <div class="logo">MentorConnect - Student Portal</div>
+        <div class="user-info">
+            <span>{{ mentee.name }} ({{ mentee.student_id }})</span>
+            <a href="/mentee/logout">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="/mentee/dashboard" class="nav-tab">Overview</a>
+        <a href="/mentee/academics" class="nav-tab">Academics</a>
+        <a href="/mentee/leave" class="nav-tab active">Leave Requests</a>
+        <a href="/mentee/messages" class="nav-tab">
+            Messages
+            {% if unread_count > 0 %}
+            <span class="badge badge-unread">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    <div class="page-header">
+        <h2>Leave Requests</h2>
+        <div class="breadcrumb">Home / Leave Requests</div>
+    </div>
+
+    <div class="page-content">
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- New Leave Request -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Submit New Leave Request</h3>
+            </div>
+            <form method="POST" action="/mentee/leave">
+                <div class="detail-grid">
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" name="date_from" required>
+                    </div>
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" name="date_to" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Reason</label>
+                    <textarea name="reason" placeholder="Provide the reason for your leave request..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+        </div>
+
+        <!-- Leave History -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Leave History</h3>
+            </div>
+            {% if leaves %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Mentor Remarks</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        <td>{{ leave.date_from }}</td>
+                        <td>{{ leave.date_to }}</td>
+                        <td>{{ leave.reason }}</td>
+                        <td>
+                            <span class="badge badge-{{ leave.status|lower }}">{{ leave.status }}</span>
+                        </td>
+                        <td>{{ leave.mentor_remarks or '-' }}</td>
+                        <td>{{ leave.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p>No leave requests submitted yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentee Dashboard - MentorConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="shell-header">
+        <div class="logo">MentorConnect - Student Portal</div>
+        <div class="user-info">
+            <span>{{ mentee.name }} ({{ mentee.student_id }})</span>
+            <a href="/mentee/logout">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="/mentee/dashboard" class="nav-tab {{ 'active' if tab == 'overview' }}">Overview</a>
+        <a href="/mentee/academics" class="nav-tab {{ 'active' if tab == 'academics' }}">Academics</a>
+        <a href="/mentee/leave" class="nav-tab {{ 'active' if tab == 'leave' }}">Leave Requests</a>
+        <a href="/mentee/messages" class="nav-tab {{ 'active' if tab == 'messages' }}">
+            Messages
+            {% if unread_count > 0 %}
+            <span class="badge badge-unread">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    <div class="page-content">
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- Summary Tiles -->
+        <div class="tile-row">
+            <div class="summary-tile">
+                <div class="value">{{ current_record.gpa if current_record else 'N/A' }}</div>
+                <div class="label">Current GPA</div>
+            </div>
+            <div class="summary-tile">
+                <div class="value">{{ "%.0f"|format(avg_attendance) if current_record else 'N/A' }}%</div>
+                <div class="label">Avg Attendance</div>
+            </div>
+            <div class="summary-tile">
+                <div class="value">{{ pending_leaves }}</div>
+                <div class="label">Pending Leaves</div>
+            </div>
+            <div class="summary-tile">
+                <div class="value">{{ unread_count }}</div>
+                <div class="label">Unread Messages</div>
+            </div>
+        </div>
+
+        <!-- Mentor Info -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Assigned Mentor</h3>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="di-label">Name</div>
+                    <div class="di-value">{{ mentor.name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Employee ID</div>
+                    <div class="di-value">{{ mentor.employee_id }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Department</div>
+                    <div class="di-value">{{ mentor.department }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Semester Academics -->
+        {% if current_record %}
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Current Semester (Semester {{ current_record.semester }})</h3>
+                <a href="/mentee/academics" class="btn btn-secondary">View All</a>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Advanced Programming Laboratory</td>
+                        <td>{{ current_record.apl_attendance }}%</td>
+                    </tr>
+                    <tr>
+                        <td>Compiler Design</td>
+                        <td>{{ current_record.cd_attendance }}%</td>
+                    </tr>
+                    <tr>
+                        <td>ARM Processors</td>
+                        <td>{{ current_record.arm_attendance }}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

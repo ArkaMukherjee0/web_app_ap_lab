@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - MentorConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="shell-header">
+        <div class="logo">MentorConnect - Student Portal</div>
+        <div class="user-info">
+            <span>{{ mentee.name }} ({{ mentee.student_id }})</span>
+            <a href="/mentee/logout">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="/mentee/dashboard" class="nav-tab">Overview</a>
+        <a href="/mentee/academics" class="nav-tab active">Academics</a>
+        <a href="/mentee/leave" class="nav-tab">Leave Requests</a>
+        <a href="/mentee/messages" class="nav-tab">
+            Messages
+            {% if unread_count > 0 %}
+            <span class="badge badge-unread">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    <div class="page-header">
+        <h2>Academic Records</h2>
+        <div class="breadcrumb">Home / Academics</div>
+    </div>
+
+    <div class="page-content">
+        {% for record in records %}
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Semester {{ record.semester }}</h3>
+                <span class="badge badge-approved">GPA: {{ record.gpa }}</span>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="di-label">GPA</div>
+                    <div class="di-value">{{ record.gpa }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Adv. Programming Lab</div>
+                    <div class="di-value">{{ record.apl_attendance }}%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Compiler Design</div>
+                    <div class="di-value">{{ record.cd_attendance }}%</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">ARM Processors</div>
+                    <div class="di-value">{{ record.arm_attendance }}%</div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not records %}
+        <div class="tile">
+            <div class="empty-state">
+                <div class="icon">&#128218;</div>
+                <p>No academic records found.</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ mentee.name }} - MentorConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="shell-header">
+        <div class="logo">MentorConnect - Faculty Portal</div>
+        <div class="user-info">
+            <span>{{ mentor.name }} ({{ mentor.employee_id }})</span>
+            <a href="/mentor/logout">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <h2>{{ mentee.name }}</h2>
+        <div class="breadcrumb">
+            <a href="/mentor/dashboard" style="color: var(--sap-blue); text-decoration: none;">Dashboard</a> / {{ mentee.name }}
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="#academics" class="nav-tab active" onclick="showSection('academics', this)">Academics</a>
+        <a href="#leaves" class="nav-tab" onclick="showSection('leaves', this)">Leave Requests</a>
+        <a href="#messages" class="nav-tab" onclick="showSection('messages', this)">
+            Messages
+            {% if unread_count > 0 %}
+            <span class="badge badge-unread">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    <div class="page-content">
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- Student Info -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Student Information</h3>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="di-label">Student ID</div>
+                    <div class="di-value">{{ mentee.student_id }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Name</div>
+                    <div class="di-value">{{ mentee.name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="di-label">Phone</div>
+                    <div class="di-value">{{ mentee.phone or 'N/A' }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academics Section -->
+        <div id="section-academics">
+            {% for record in records %}
+            <div class="tile">
+                <div class="tile-header">
+                    <h3>Semester {{ record.semester }}</h3>
+                    <span class="badge badge-approved">GPA: {{ record.gpa }}</span>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="di-label">GPA</div>
+                        <div class="di-value">{{ record.gpa }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="di-label">Adv. Programming Lab</div>
+                        <div class="di-value">{{ record.apl_attendance }}%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="di-label">Compiler Design</div>
+                        <div class="di-value">{{ record.cd_attendance }}%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="di-label">ARM Processors</div>
+                        <div class="di-value">{{ record.arm_attendance }}%</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Leave Requests Section -->
+        <div id="section-leaves" style="display:none;">
+            <div class="tile">
+                <div class="tile-header">
+                    <h3>Leave Requests</h3>
+                </div>
+                {% if leaves %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lv in leaves %}
+                        <tr>
+                            <td>{{ lv.date_from }}</td>
+                            <td>{{ lv.date_to }}</td>
+                            <td>{{ lv.reason }}</td>
+                            <td><span class="badge badge-{{ lv.status|lower }}">{{ lv.status }}</span></td>
+                            <td>{{ lv.mentor_remarks or '-' }}</td>
+                            <td>
+                                {% if lv.status == 'Pending' %}
+                                <form method="POST" action="/mentor/leave/{{ lv.id }}/action" style="display:inline;">
+                                    <input type="hidden" name="action" value="Approved">
+                                    <input type="text" name="remarks" placeholder="Remarks (optional)"
+                                           style="width:120px; padding:4px 8px; font-size:12px; border:1px solid #d9d9d9; border-radius:3px;">
+                                    <button type="submit" class="btn btn-success" style="padding:4px 12px; font-size:12px;">
+                                        Approve
+                                    </button>
+                                </form>
+                                <form method="POST" action="/mentor/leave/{{ lv.id }}/action" style="display:inline; margin-left:4px;">
+                                    <input type="hidden" name="action" value="Rejected">
+                                    <input type="hidden" name="remarks" value="">
+                                    <button type="submit" class="btn btn-danger" style="padding:4px 12px; font-size:12px;">
+                                        Reject
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state"><p>No leave requests from this student.</p></div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div id="section-messages" style="display:none;">
+            <!-- Compose -->
+            <div class="tile">
+                <div class="tile-header">
+                    <h3>Send Message to {{ mentee.name }}</h3>
+                </div>
+                <form method="POST" action="/mentor/mentee/{{ mentee.id }}/message" class="compose-form">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject" placeholder="Enter message subject..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message Body</label>
+                        <textarea name="body" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Message History -->
+            <div class="tile">
+                <div class="tile-header">
+                    <h3>Message History</h3>
+                </div>
+                {% if messages %}
+                <ul class="message-list">
+                    {% for msg in messages %}
+                    <li class="message-item {{ 'unread' if not msg.is_read and msg.sender_type == 'mentee' }}"
+                        onclick="toggleMessage({{ msg.id }})">
+                        <span class="msg-sender">
+                            {{ mentee.name if msg.sender_type == 'mentee' else 'You' }}
+                        </span>
+                        <span class="msg-subject">
+                            {{ msg.subject }}
+                            <span class="msg-preview">- {{ msg.body[:60] }}{% if msg.body|length > 60 %}...{% endif %}</span>
+                        </span>
+                        <span class="msg-date">{{ msg.created_at.strftime('%b %d, %H:%M') }}</span>
+                    </li>
+                    <div id="msg-{{ msg.id }}" class="mentee-expand">
+                        <div class="message-detail">
+                            <div class="msg-header">
+                                <h3>{{ msg.subject }}</h3>
+                                <div class="msg-meta">
+                                    From: {{ mentee.name if msg.sender_type == 'mentee' else 'You' }} |
+                                    Date: {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                </div>
+                            </div>
+                            <div class="msg-body">{{ msg.body }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="empty-state"><p>No messages with this student.</p></div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(name, tab) {
+            document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+            document.getElementById('section-' + name).style.display = 'block';
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+        }
+
+        function toggleMessage(id) {
+            const el = document.getElementById('msg-' + id);
+            el.classList.toggle('show');
+            fetch('/mentor/messages/read/' + id, { method: 'POST' });
+        }
+    </script>
+</body>
+</html>

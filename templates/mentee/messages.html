@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - MentorConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="shell-header">
+        <div class="logo">MentorConnect - Student Portal</div>
+        <div class="user-info">
+            <span>{{ mentee.name }} ({{ mentee.student_id }})</span>
+            <a href="/mentee/logout">Sign Out</a>
+        </div>
+    </div>
+
+    <div class="nav-tabs">
+        <a href="/mentee/dashboard" class="nav-tab">Overview</a>
+        <a href="/mentee/academics" class="nav-tab">Academics</a>
+        <a href="/mentee/leave" class="nav-tab">Leave Requests</a>
+        <a href="/mentee/messages" class="nav-tab active">
+            Messages
+            {% if unread_count > 0 %}
+            <span class="badge badge-unread">{{ unread_count }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    <div class="page-header">
+        <h2>Mentor Communication</h2>
+        <div class="breadcrumb">Home / Messages</div>
+    </div>
+
+    <div class="page-content">
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- Compose -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Compose New Message</h3>
+            </div>
+            <form method="POST" action="/mentee/messages/send" class="compose-form">
+                <div class="form-group">
+                    <label>To</label>
+                    <input type="text" value="{{ mentor.name }} ({{ mentor.employee_id }})" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" name="subject" placeholder="Enter message subject..." required>
+                </div>
+                <div class="form-group">
+                    <label>Message Body</label>
+                    <textarea name="body" rows="6" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+
+        <!-- Message History -->
+        <div class="tile">
+            <div class="tile-header">
+                <h3>Message History</h3>
+            </div>
+            {% if messages %}
+            <ul class="message-list">
+                {% for msg in messages %}
+                <li class="message-item {{ 'unread' if not msg.is_read and msg.sender_type == 'mentor' }}"
+                    onclick="toggleMessage({{ msg.id }})">
+                    <span class="msg-sender">
+                        {% if msg.sender_type == 'mentee' %}
+                        You
+                        {% else %}
+                        {{ mentor.name }}
+                        {% endif %}
+                    </span>
+                    <span class="msg-subject">
+                        {{ msg.subject }}
+                        <span class="msg-preview">- {{ msg.body[:60] }}{% if msg.body|length > 60 %}...{% endif %}</span>
+                    </span>
+                    <span class="msg-date">{{ msg.created_at.strftime('%b %d, %H:%M') }}</span>
+                </li>
+                <div id="msg-{{ msg.id }}" class="mentee-expand">
+                    <div class="message-detail">
+                        <div class="msg-header">
+                            <h3>{{ msg.subject }}</h3>
+                            <div class="msg-meta">
+                                From: {{ 'You' if msg.sender_type == 'mentee' else mentor.name }} |
+                                Date: {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}
+                            </div>
+                        </div>
+                        <div class="msg-body">{{ msg.body }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty-state">
+                <p>No messages yet. Start a conversation with your mentor.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleMessage(id) {
+            const el = document.getElementById('msg-' + id);
+            el.classList.toggle('show');
+            // Mark as read via API
+            fetch('/mentee/messages/read/' + id, { method: 'POST' });
+        }
+    </script>
+</body>
+</html>
